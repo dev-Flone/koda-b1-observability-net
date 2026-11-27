@@ -9,9 +9,10 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Identity;
 using KodaStore.Infrastructure.Seeding;
-using Microsoft.Extensions.Options;
 using KodaStore.Application.Security;
 using KodaStore.Application;
+using KodaStore.Infrastructure.Data;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,12 +24,26 @@ builder.Services.AddCors(option =>
 {
     option.AddPolicy("ReactClient", policy =>
     {
-        policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod().AllowCredentials();
+        policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders(CorrelationIdMiddleware.HeaderName).AllowCredentials();
     });
 });
 
 // Scalar
 builder.Services.AddOpenApi();
+
+builder.Services.AddProblemDetails(options =>
+{
+    options.CustomizeProblemDetails = context => context.ProblemDetails.Extensions["correlationId"] = context.HttpContext.TraceIdentifier;
+});
+
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<AppDbContext>(
+        name: "sql-server",
+        tags: new[] { "ready" }
+    );
 
 // DbContext
 builder.Services.AddControllers();
@@ -177,9 +192,6 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
-builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
-
 // Service
 var app = builder.Build();
 
@@ -207,6 +219,7 @@ else
 }
 
 app.UseMiddleware<RequestTiming>();
+app.UseMiddleware<CorrelationIdMiddleware>();
 
 app.UseCors("ReactClient");
 
@@ -220,6 +233,20 @@ app.UseExceptionHandler();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.MapHealthChecks(
+    "/health/live", new HealthCheckOptions
+    {
+        Predicate = _ => false
+    }
+);
+
+app.MapHealthChecks(
+    "/health/ready", new HealthCheckOptions
+    {
+        Predicate = check => check.Tags.Contains("ready")
+    }
+).AllowAnonymous();
 
 app.MapControllers();
 

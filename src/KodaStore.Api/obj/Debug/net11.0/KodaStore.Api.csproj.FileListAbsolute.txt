@@ -178,3 +178,4 @@ C:\Users\Flone\Documents\Kodakademy\dotnet5\src\KodaStore.Api\obj\Debug\net11.0\
 C:\Users\Flone\Documents\Kodakademy\dotnet5\src\KodaStore.Api\obj\Debug\net11.0\ref\KodaStore.Api.dll
 C:\Users\Flone\Documents\Kodakademy\dotnet5\src\KodaStore.Api\bin\Debug\net11.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\Flone\Documents\Kodakademy\dotnet5\src\KodaStore.Api\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\Flone\Documents\Kodakademy\dotnet5\src\KodaStore.Api\bin\Debug\net11.0\Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.dll

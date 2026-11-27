@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "hTtAe0NoMwg=",
+  "dgSpecHash": "sZhu1W+r+bk=",
   "success": true,
   "projectFilePath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj",
   "expectedPackageFiles": [
@@ -27,6 +27,7 @@
     "C:\\Users\\Flone\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\11.0.0\\microsoft.entityframeworkcore.relational.11.0.0.nupkg.sha512",
     "C:\\Users\\Flone\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\11.0.0\\microsoft.entityframeworkcore.sqlserver.11.0.0.nupkg.sha512",
     "C:\\Users\\Flone\\.nuget\\packages\\microsoft.extensions.dependencymodel\\11.0.0\\microsoft.extensions.dependencymodel.11.0.0.nupkg.sha512",
+    "C:\\Users\\Flone\\.nuget\\packages\\microsoft.extensions.diagnostics.healthchecks.entityframeworkcore\\11.0.0\\microsoft.extensions.diagnostics.healthchecks.entityframeworkcore.11.0.0.nupkg.sha512",
     "C:\\Users\\Flone\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.23.0\\microsoft.identitymodel.abstractions.8.23.0.nupkg.sha512",
     "C:\\Users\\Flone\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.23.0\\microsoft.identitymodel.jsonwebtokens.8.23.0.nupkg.sha512",
     "C:\\Users\\Flone\\.nuget\\packages\\microsoft.identitymodel.logging\\8.23.0\\microsoft.identitymodel.logging.8.23.0.nupkg.sha512",
