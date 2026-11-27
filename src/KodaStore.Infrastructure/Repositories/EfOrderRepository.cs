@@ -4,12 +4,14 @@ using KodaStore.Application.DTOs;
 using KodaStore.Domain.Entities;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace KodaStore.Infrastructure.Repositories;
 
-public sealed class EfOrderRepository(AppDbContext db) : IOrderRepository
+public sealed class EfOrderRepository(AppDbContext db, ILogger<EfOrderRepository> logger) : IOrderRepository
 {
     private readonly AppDbContext _db = db;
+    private readonly ILogger<EfOrderRepository> _logger = logger;
 
     public async Task<OrderDetailResponse?> ConfirmAsync(long id, CancellationToken cancellationToken)
     {
@@ -23,7 +25,7 @@ public sealed class EfOrderRepository(AppDbContext db) : IOrderRepository
 
     public async Task<OrderDetailResponse> CreateAsync(CreateOrderRequest request, CancellationToken cancellationToken)
     {
-        var orderNumber = request.OrderNumer.Trim().ToUpperInvariant();
+        var orderNumber = request.OrderNumber.Trim().ToUpperInvariant();
 
         if (await _db.Orders.AnyAsync(o => o.OrderNumber == orderNumber, cancellationToken)) throw new ArgumentException("Order Number sudah diguankan");
 
@@ -36,6 +38,8 @@ public sealed class EfOrderRepository(AppDbContext db) : IOrderRepository
         foreach (var item in items)
         {
             if (!products.TryGetValue(item.Code, out var product)) throw new ArgumentException($"Product Code {item.Code} tidak ditemukan.");
+
+            order.AddItem(product, item.Quantity);
         }
         _db.Orders.Add(order);
         try
@@ -52,6 +56,8 @@ public sealed class EfOrderRepository(AppDbContext db) : IOrderRepository
 
     public async Task<OrderDetailResponse?> GetByIdAsync(long id, CancellationToken cancellationToken)
     {
+        _logger.LogInformation("Querying order detail for {OrderId}", id);
+
         var order = await _db.Orders.AsNoTracking().Include(o => o.Items).ThenInclude(i => i.Product).FirstOrDefaultAsync(o => o.OrderId == id, cancellationToken);
 
         return order is null ? null : MapDetail(order);

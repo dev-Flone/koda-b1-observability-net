@@ -7,13 +7,15 @@ namespace KodaStore.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
-public class OrderController(IOrderService service) : ControllerBase
+public class OrderController(IOrderService service, ILogger<OrderController> logger) : ControllerBase
 {
     private readonly IOrderService _service = service;
+    private readonly ILogger<OrderController> _logger = logger;
 
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<OrderSummaryResponse>>> GetPage([FromQuery] int page = 1, [FromQuery] int pageSize = 10, CancellationToken cancellationToken = default)
     {
+        _logger.LogDebug("Test OrderController {Page} - {PageSize}", page, pageSize);
         try
         {
             return Ok(await _service.GetPageAsync(page, pageSize, cancellationToken));

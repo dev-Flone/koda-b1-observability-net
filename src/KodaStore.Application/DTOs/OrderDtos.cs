@@ -4,7 +4,7 @@ using KodaStore.Domain.Entities;
 namespace KodaStore.Application.DTOs;
 
 public sealed record CreateOrderRequest(
-    [Required, StringLength(35, MinimumLength = 3)] string OrderNumer,
+    [Required, StringLength(35, MinimumLength = 3)] string OrderNumber,
     [Required, MinLength(1)] List<CreateOrderItemRequest> Items
 );
 

@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:5188
+
+# @name loginAdmin
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "Kairn1@gmail.com",
+  "password": "Admin#0506"
+}
+
+###
+GET {{baseUrl}}/api/v1/order
+
+###
+GET {{baseUrl}}/api/v1/products
+
+### 1. List Order: Pagination
+Get {{baseUrl}}/api/v1/order?page=1&pageSize=10
+Accept: application/json
+
+### 2. Detail Order: Include + ThenInclude
+GET {{baseUrl}}/api/v1/order/1
+Accept: application/json
+
+### Buat Order Baru
+POST {{baseUrl}}/api/v1/order
+Content-Type: application/json
+
+{
+    "orderNumber": "ORD-003",
+    "items": [
+        {"productCode": "P001", "quantity": 5},
+        {"productCode": "P002", "quantity": 10}
+    ]
+}
+
+### Konfirmasi order
+PATCH {{baseUrl}}/api/v1/orders/5050/confirm
+Accept: application/json
+
+### Mengulangi konfirmasi order
+PATCH {{baseUrl}}/api/v1/order/2/confirm
+Accept: application/json
