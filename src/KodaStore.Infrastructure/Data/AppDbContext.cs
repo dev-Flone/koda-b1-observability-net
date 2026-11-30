@@ -1,4 +1,5 @@
 ﻿using KodaStore.Domain.Entities;
+using KodaStore.Infrastructure.Data.Entities;
 using KodaStore.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -17,6 +18,7 @@ public sealed class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Category> Category => Set<Category>();
+    public DbSet<OrderIdempotencyRequest> OrderIdempotencyRequests => Set<OrderIdempotencyRequest>();
     public DbSet<RefreshToken> RefreshToken => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -151,6 +153,21 @@ public sealed class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>
 
             entity.Property(c => c.Name).HasMaxLength(30).IsRequired();
             entity.HasIndex(c => c.Name).IsUnique();
+        });
+
+        modelBuilder.Entity<OrderIdempotencyRequest>(entity =>
+        {
+            entity.ToTable("OrderIdempotencyRequests", "dbo");
+
+            entity.HasKey(x => new { x.UserId, x.Key });
+
+            entity.Property(x => x.RequestHash).HasMaxLength(64).IsUnicode(false).IsRequired();
+            entity.Property(x => x.Status).HasMaxLength(20).IsRequired();
+            entity.Property(x => x.ResponseJson).HasColumnType("nvarchar(max)").IsRequired(false);
+            entity.Property(x => x.CreatedAt).HasColumnType("datetimeoffset");
+            entity.Property(x => x.CompletedAt).HasColumnType("datetimeoffset");
+
+            entity.HasIndex(x => x.CreatedAt);
         });
     }
 }

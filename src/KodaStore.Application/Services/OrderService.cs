@@ -32,7 +32,7 @@ public class OrderService(IOrderRepository repository, ILogger<OrderService> log
         }
     }
 
-    public Task<OrderDetailResponse> CreateAsync(CreateOrderRequest request, CancellationToken cancellationToken)
+    public Task<OrderDetailResponse> CreateAsync(CreateOrderRequest request, Guid userId, Guid idempotencyKey, CancellationToken cancellationToken)
     {
         if (request.Items is null || request.Items.Count == 0) throw new ArgumentException("Order minimal 1 item");
 
@@ -40,7 +40,7 @@ public class OrderService(IOrderRepository repository, ILogger<OrderService> log
 
         var codes = request.Items.Select(i => i.ProductCode.Trim().ToUpperInvariant().ToArray());
 
-        return _repository.CreateAsync(request, cancellationToken);
+        return _repository.CreateAsync(request, userId, idempotencyKey, cancellationToken);
     }
 
     public async Task<OrderDetailResponse?> GetByIdAsync(long id, CancellationToken cancellationToken)

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj": {}
+    "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj": {
+    "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj",
+        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj",
         "projectName": "KodaStore.Api",
-        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj",
+        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Api\\KodaStore.Api.csproj",
         "packagesPath": "C:\\Users\\Flone\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Api\\obj\\",
+        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Flone\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,11 +27,11 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
-                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj"
+              "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
+                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj"
               },
-              "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj"
+              "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj"
               }
             }
           }
@@ -78,6 +78,10 @@
             "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": {
               "target": "Package",
               "version": "[11.0.0, )"
+            },
+            "Microsoft.Extensions.Http.Resilience": {
+              "target": "Package",
+              "version": "[11.0.1, )"
             },
             "Scalar.AspNetCore": {
               "target": "Package",
@@ -549,14 +553,14 @@
         }
       }
     },
-    "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
+    "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj",
+        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj",
         "projectName": "KodaStore.Application",
-        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj",
+        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj",
         "packagesPath": "C:\\Users\\Flone\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\obj\\",
+        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Flone\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -572,8 +576,8 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj": {
-                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj"
+              "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj": {
+                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj"
               }
             }
           }
@@ -924,14 +928,14 @@
         }
       }
     },
-    "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj": {
+    "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
         "projectName": "KodaStore.Domain",
-        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
+        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
         "packagesPath": "C:\\Users\\Flone\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Domain\\obj\\",
+        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Flone\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1259,14 +1263,14 @@
         }
       }
     },
-    "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj": {
+    "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
         "projectName": "KodaStore.Infrastructure",
-        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\Flone\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Flone\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1282,8 +1286,8 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
-                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj"
+              "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
+                "projectPath": "C:\\Users\\Flone\\Documents\\Kodakademy\\Resilience\\dotnet5\\src\\KodaStore.Application\\KodaStore.Application.csproj"
               }
             }
           }

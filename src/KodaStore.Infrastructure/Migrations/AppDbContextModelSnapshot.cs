@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261121041010_JwtToken";
+    public override string LastMigrationId => "20261130093956_UpdateOrderIdempotency";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -211,6 +211,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                         t.HasCheckConstraint("CK_Product_Stock", "[Stock] >= 0");
                     });
+            });
+
+        modelBuilder.Entity("KodaStore.Infrastructure.Data.Entities.OrderIdempotencyRequest", b =>
+            {
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("Key")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("CompletedAt")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("RequestHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<string>("ResponseJson")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
+                b.HasKey("UserId", "Key");
+
+                b.HasIndex("CreatedAt");
+
+                b.ToTable("OrderIdempotencyRequests", "dbo");
             });
 
         modelBuilder.Entity("KodaStore.Infrastructure.Identity.AppUser", b =>

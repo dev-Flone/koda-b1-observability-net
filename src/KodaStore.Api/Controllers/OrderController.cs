@@ -1,3 +1,5 @@
+using System.Collections.Specialized;
+using System.IdentityModel.Tokens.Jwt;
 using KodaStore.Application.Common;
 using KodaStore.Application.DTOs;
 using KodaStore.Application.Services;
@@ -40,22 +42,42 @@ public class OrderController(IOrderService service, ILogger<OrderController> log
     }
 
     [HttpPost]
-    public async Task<ActionResult<OrderDetailResponse>> Create([FromBody] CreateOrderRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<OrderDetailResponse>> Create([FromBody] CreateOrderRequest request, [FromHeader(Name = "idempotency-Key")] string? rawKey, CancellationToken cancellationToken)
     {
+        if (!Guid.TryParse(rawKey, out var idempotecyKey) || idempotecyKey == Guid.Empty)
+        {
+            return BadRequest(new ProblemDetails
+            {
+                Title = "Invalid Idempotency-Key",
+                Detail = "Idempotency-Key wajib berupa GUID.",
+                Status = StatusCodes.Status400BadRequest
+            });
+        }
+
+        var subject = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+
+        if (!Guid.TryParse(subject, out var userId)) return Unauthorized();
+
         try
         {
-            var created = await _service.CreateAsync(request, cancellationToken);
+            var created = await _service.CreateAsync(request, userId, idempotecyKey, cancellationToken);
 
-            return CreatedAtAction(nameof(GetById), new
+            return CreatedAtAction(nameof(GetById), new { id = created.OrderId }, created);
+        }
+        catch (OrderConflictException ex)
+        {
+            return Conflict(new ProblemDetails
             {
-                id = created.OrderId
-            }, created);
+                Title = "Order Conflict",
+                Detail = ex.Message,
+                Status = StatusCodes.Status409Conflict
+            });
         }
         catch (ArgumentException e)
         {
             return BadRequest(new ProblemDetails
             {
-                Title = "Invalid Order",
+                Title = "Invalid order",
                 Detail = e.Message,
                 Status = 400
             });

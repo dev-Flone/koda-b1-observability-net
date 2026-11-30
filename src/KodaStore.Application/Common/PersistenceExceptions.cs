@@ -1,11 +1,7 @@
 namespace KodaStore.Application.Common;
 
-public sealed class UniqueConstraintViolationException : Exception
+public sealed class UniqueConstraintViolationException(string message, Exception innerException) : Exception(message, innerException)
 {
-    public UniqueConstraintViolationException(string message, Exception innerException) : base(message, innerException)
-    {
-
-    }
 }
 
 public sealed class DataConcurrencyException : Exception
